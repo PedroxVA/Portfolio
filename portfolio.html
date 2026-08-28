@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Portfolio</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <canvas id="canvas-fondo"></canvas>
+
+    <nav class="menu">
+                    <a class="menu-link" href="#inicio">Inicio</a>
+                    <a class="menu-link" href="#sobre-mi">Sobre mí</a>
+                    <a class="menu-link" href="#habilidades">Habilidades</a>
+                    <a class="menu-link" href="#proyectos">Proyectos</a>
+                    <a class="menu-link" href="#contacto">Contacto</a>
+    </nav>
+
+    <header id="inicio" class="header">
+        <div class="contenedor">
+                <p class="subtitulo">
+                    Hola, yo soy
+                </p>
+                <h1 class="titulo-principal titulo-arcoiris"> Pedro Augusto <br> Vides Aparicio</h1>
+                <p class="subtitulo">
+                    Desarrollador Full Stack
+                </p>
+        </div>
+    </header>
+
+    <main class="contenedor">
+        <section id="sobre-mi" class="seccion">
+            <p class="subtitulo-extra">
+                Quien soy
+            </p>
+            <h2 class="titulo-seccion">Sobre mi</h2>
+            <!--Imagen de perfil-->
+            <p class="descripcion-sobre-mi">
+                Apasionado por la creación de experiencias de usuario únicas.
+                <br>
+                Soy un estudiante de último año de la Tecnicatura Universitaria de programación
+                de la Universidad Nacional de Salta. Buscando aprender nuevas tecnologías
+                y herramientas para mejorar mis habilidades.
+                <!--Posibilidad de agregar hipervinculos?-->
+            </p>
+            <a href="documentos/CV_Pedro_Vides.pdf" target="_blank" rel="noopener noreferrer" class="btn">
+                Ver CV
+            </a>
+
+        </section>
+        <section id="habilidades" class="seccion">
+            <h2 class="titulo-seccion">Habilidades</h2>
+            <ul class="lista-habilidades">
+                <li>
+                   Java 
+                </li>
+                <li>
+                    C
+                </li>
+                <li>
+                    PostgreSQL
+                </li>
+                <li>
+                    Flutter
+                </li>
+                <li>
+                    JavaScript
+                </li>
+            </ul>
+        </section>
+        <section id="proyectos" class="seccion">
+            <h2 class="titulo-seccion">Mis Proyectos</h2>
+            <div class="grid-proyectos">
+                <article class="card">
+                    <img src="img/gestor.png" alt="proyecto 1">
+                    <div class="card-body">
+                        <h3>Gestor de ventas</h3>
+                        <a class="btn-card" href="https://github.com/PedroxVA/FraveMaxSalesManager" target="_blank" rel="noopener noreferrer">Ver más</a>
+                </article>
+
+                <article class="card">
+                    <img src="img/otf.jpeg" alt="proyecto 2">
+                    <div class="card-body">
+                        <h3>Sistema OTF</h3>
+                        <a class="btn-card" href="https://github.com/PedroxVA/OTF-user" target="_blank" rel="noopener noreferrer">Ver más</a>
+                </article>
+            </div>
+        </section>
+        <section id="contacto" class="seccion">
+            <h2 class="titulo-seccion">Contacto</h2>
+
+            <form class="formulario" id="form">
+                <div class="grupo-formulario">
+                    <label for="nombre">Nombre</label>
+                    <input type="text" id="nombre" name="nombre" placeholder="Ingrese su nombre" required>
+                </div>
+
+                <div class="grupo-formulario">
+                    <label for="email">Correo Electrónico</label>
+                    <input type="email" id="email" name="email" placeholder="Ingrese su correo" required>
+                </div>
+
+                <div class="grupo-formulario">
+                    <label for="telefono">Teléfono</label>
+                    <input type="tel" id="telefono" name="telefono" placeholder="Ingrese su teléfono">
+                </div>
+
+                <div class="grupo-formulario">
+                    <label for="asunto">Asunto</label>
+                    <input type="text" id="asunto" name="asunto" placeholder="Ingrese el asunto">
+                </div>
+
+                <div class="grupo-formulario">
+                    <label for="mensaje">Mensaje</label>
+                    <textarea id="mensaje" name="mensaje" rows="6" placeholder="Escriba su mensaje"></textarea> 
+                </div>
+
+                <p id="mensaje-error"></p>
+
+                <button id="btn-submit" class="btn" type="submit" >
+                    Enviar Mensaje
+                </button>
+            </form>
+        </section>
+    </main>
+
+    <!-- SDK de EmailJS -->
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <script>
+        // 1. REEMPLAZA CON TU PUBLIC KEY
+        emailjs.init("68fHlFiDxoUv_Yk_j");
+
+        const form = document.getElementById('form');
+        const btn = document.getElementById('btn-submit');
+
+        const inputNombre = document.getElementById("nombre");
+        const inputEmail = document.getElementById("email");
+        const inputTelefono = document.getElementById("telefono");
+        const inputAsunto = document.getElementById("asunto");
+        const inputMensaje = document.getElementById("mensaje");
+        const mensajeError = document.getElementById("mensaje-error");
+
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            mensajeError.textContent = "";
+
+            //Lógica de validación
+            if(inputNombre.value.trim()===""){
+                mensajeError.textContent = "Por favor, ingresa tu nombre.";
+                mensajeError.style.color = "red";
+                return;
+            }else if(inputEmail.value.trim()===""){
+                mensajeError.textContent = "Por favor, ingresa tu email.";
+                mensajeError.style.color = "red";
+                return;
+            }else if(inputTelefono.value.trim()===""){
+                mensajeError.textContent = "Por favor, ingresa tu teléfono.";
+                mensajeError.style.color = "red";
+                return;
+            }else if(inputAsunto.value.trim()===""){
+                mensajeError.textContent = "Por favor, ingresa un asunto.";
+                mensajeError.style.color = "red";
+                return;
+            }else if(inputMensaje.value.trim()===""){
+                mensajeError.textContent = "Por favor, ingresa un mensaje.";
+                mensajeError.style.color = "red";
+                return;
+            }
+
+
+            btn.disabled = true;
+            btn.textContent = 'Enviando...';
+
+        // 2. REEMPLAZA CON TU SERVICE_ID Y TEMPLATE_ID
+            emailjs.sendForm('service_2jhacfp', 'template_fger18t', this)
+            .then(() => {
+                alert('¡Correo enviado con éxito!');
+                form.reset();
+            })
+            .catch((err) => {
+                alert('Error al enviar el correo. Por favor intenta de nuevo.');
+                console.error('EmailJS Error:', err);
+            })
+            .finally(() => {
+                btn.disabled = false;
+                btn.textContent = 'Enviar';
+            });
+        });
+
+        //canvas
+
+        const canvas = document.getElementById('canvas-fondo');
+        const ctx = canvas.getContext('2d');
+
+        let width, height;
+        let estrellasEstaticas = [];
+        let estrellasFugaces = [];
+
+        function ajustarTamano() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+            crearEstrellasEstaticas();
+        }
+
+        // Genera un cielo estrellado de fondo
+        function crearEstrellasEstaticas() {
+            estrellasEstaticas = [];
+            const cantidad = Math.floor((width * height) / 3000);
+            for (let i = 0; i < cantidad; i++) {
+                estrellasEstaticas.push({
+                    x: Math.random() * width,
+                    y: Math.random() * height,
+                    radio: Math.random() * 1.2 + 0.3,
+                    brillo: Math.random() * 0.8 + 0.2
+                });
+            }
+        }
+
+        // Clase para cada estrella fugaz
+        class EstrellaFugaz {
+            constructor() {
+                this.reset();
+            }
+
+            reset() {
+                this.x = Math.random() * width;
+                this.y = Math.random() * (height * 0.4); // Aparecen en la parte superior
+                this.longitud = Math.random() * 80 + 50; // Largo de la estela
+                this.velocidad = Math.random() * 8 + 6;  // Velocidad de caída
+                this.tamano = Math.random() * 1.5 + 1;
+                this.opacidad = 1;
+                this.desvanecimiento = Math.random() * 0.015 + 0.008;
+            }
+
+            actualizar() {
+                this.x -= this.velocidad;
+                this.y += this.velocidad;
+                this.opacidad -= this.desvanecimiento;
+
+                if (this.opacidad <= 0 || this.x < 0 || this.y > height) {
+                    this.reset();
+                    this.opacidad = 0; // Pausa antes de reactivarse
+                }
+            }
+
+            dibujar() {
+                if (this.opacidad <= 0) return;
+
+                ctx.save();
+                ctx.strokeStyle = `rgba(167, 243, 208, ${this.opacidad})`; // Tono menta/blanco
+                ctx.lineWidth = this.tamano;
+                ctx.beginPath();
+                ctx.moveTo(this.x, this.y);
+                ctx.lineTo(this.x + this.longitud, this.y - this.longitud);
+                ctx.stroke();
+                ctx.restore();
+            }
+        }
+
+        // Inicializar 3 estrellas fugaces concurrentes
+        for (let i = 0; i < 3; i++) {
+            estrellasFugaces.push(new EstrellaFugaz());
+        }
+
+        function animar() {
+            ctx.clearRect(0, 0, width, height);
+
+            // 1. Dibujar estrellas fijas
+            ctx.fillStyle = '#ffffff';
+            estrellasEstaticas.forEach(estrella => {
+               ctx.globalAlpha = estrella.brillo;
+                ctx.beginPath();
+                ctx.arc(estrella.x, estrella.y, estrella.radio, 0, Math.PI * 2);
+                ctx.fill();
+            });
+            ctx.globalAlpha = 1;
+
+            // 2. Animar estrellas fugaces (probabilidad aleatoria de aparición)
+            estrellasFugaces.forEach(estrella => {
+                if (estrella.opacidad <= 0 && Math.random() < 0.01) {
+                    estrella.opacidad = 1;
+                }
+                estrella.actualizar();
+                estrella.dibujar();
+            });
+
+            requestAnimationFrame(animar);
+        }
+
+        window.addEventListener('resize', ajustarTamano);
+        ajustarTamano();
+        animar();
+    </script>
+</body>
