@@ -105,7 +105,7 @@ body {
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
     display: flex;
     justify-content: center;
-    gap: 28px;
+    gap: 18px;
     padding: 5px 0;
     flex-wrap: wrap;
 }
