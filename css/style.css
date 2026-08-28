@@ -1,80 +1,63 @@
-:root{
-    --color-letras : rgb(12, 12, 12);
-    --color-letras-header: white;
-    --color-fondo : rgb(238, 237, 237);
-    --color-principal: #1f2937;
-    --color-secciones:  #2563eb;
-    --color-btn: #2563eb;
-/*cambio*/
+:root {
     --color-principal: #0b0f19;
     --color-acento: #2563eb;
     --color-acento-hover: #00ff87;
     --color-texto: #f3f4f6;
     --color-texto-muted: #94a3b8;
-    
-    /* CAMBIO: Se crearon variables con transparencias (RGBA) para permitir
-       que el fondo de estrellas fugaces sea visible a través de los contenedores */
-    --color-tarjeta: rgba(15, 23, 42, 0.75); 
-    --borde-tarjeta: rgba(255, 255, 255, 0.08);
 }
 
-*{
+* {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
-body{
-    padding-top: 15px;
-    font-family: Arial, Helvetica, sans-serif;
-    background-color: var(--color-fondo);
-    color: var(--color-letras);
-    line-height: 1.5; /*Distancia entre Lineas*/
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px;
+}
 
-    /*cambio*/
+body {
+    font-family: Arial, Helvetica, sans-serif;
     background: transparent;
-    color: var(--color-texto);
+    color: #f3f4f6; 
     line-height: 1.6;
     margin: 0;
     padding-top: 60px; 
     overflow-x: hidden;
 }
 
-/* CAMBIO: Se definió la clase '.contenedor' con ancho máximo y márgenes automáticos 
-   para que el contenido quede centrado y no pegado a los bordes de la pantalla */
 .contenedor {
     max-width: 1050px;
     margin: 0 auto;
     padding: 0 20px;
 }
 
-
-html {
-    scroll-behavior: smooth;
-    scroll-padding-top: 20px;
-
-    /* CAMBIO: Se aumentó el padding superior de 20px a 80px para que el menú fijo 
-       no tape el inicio de las secciones al hacer clic en los enlaces */
-    scroll-padding-top: 80px;
+/* Canvas */
+#canvas-fondo {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: -1;                     
+    pointer-events: none;           
+    background: radial-gradient(ellipse at bottom, #111827 0%, #030712 100%); 
 }
 
-
-.header{
-    background-color: var(--color-principal);
-    margin-top: 10px;
-    padding: 30px 0 30px 0;
-    text-align: center;
-    color: var(--color-letras-header);
-
-    /* CAMBIO: Se quitó el background sólido del header para integrarlo con el cielo estrellado */
+/* Header */
+.header {
     background: transparent;
+    margin-top: 10px;
+    padding: 30px 0;
+    text-align: center;
+    color: #ffffff;
 }
 
-.titulo-principal{
+.titulo-principal {
     font-size: 42px;
     margin-bottom: 10px;
-    text-transform:uppercase;
-    
+    text-transform: uppercase;
 }
 
 .titulo-arcoiris {
@@ -82,7 +65,6 @@ html {
     font-size: 2.5rem;
     font-weight: 900;
     text-align: center;
-    
     background: linear-gradient(
         90deg,  
         #0055ff 40%,   
@@ -92,138 +74,100 @@ html {
     );
     -webkit-background-clip: text;
     background-clip: text;
-
     -webkit-text-fill-color: transparent;
     color: transparent;
 }
 
-.subtitulo{
+.subtitulo {
     text-transform: none;
     font-size: 18px;
     margin-bottom: 10px;
     text-align: center;
-
-    color: var(--color-texto-muted); /* CAMBIO: Color gris claro suave para contraste */
-
+    color: #94a3b8;
 }
-.subtitulo-extra{
+
+.subtitulo-extra {
     text-transform: none;
     font-size: 14px;
     text-align: center;
-
-    color: var(--color-texto-muted); /* CAMBIO: Color gris claro suave para contraste */
-
+    color: #94a3b8;
 }
 
-.menu{
+/* Menú */
+.menu {
     position: fixed;
     top: 0;
     left: 0;
     width: 100%;                   
     z-index: 1000;
-
-    background-color: rgba(15, 23, 42, 0.95); 
-    backdrop-filter: blur(8px);    
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15); 
-
+    background-color: rgba(3, 7, 18, 0.85); 
+    backdrop-filter: blur(12px);            
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
     display: flex;
     justify-content: center;
     gap: 28px;
     padding: 5px 0;
     flex-wrap: wrap;
-
-    /*cambio*/
-    background-color: rgba(3, 7, 18, 0.85); /* Fondo oscuro translúcido */
-    backdrop-filter: blur(12px);            /* Efecto cristal difuminado */
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
 }
 
-.menu-link{
-    
-    text-decoration:none;
-    border-radius: 10px;
-    padding: 5px;
-    color: var(--color-letras-header);
-    color: #0f199e;
-
-    color: #e2e8f0;                
-    text-decoration: none;         
-    font-size: 1rem;
-    font-weight: 600;
-    letter-spacing: 0.5px;
-    transition: color 0.3s ease;
-    
-    /* CAMBIO: Se limpiaron los 3 'color' contradictorios previos y se dejó un gris claro legible */
+.menu-link {
+    text-decoration: none;
     color: #cbd5e1;
     font-size: 0.95rem;
     font-weight: 600;
     letter-spacing: 0.5px;
     padding: 6px 12px;
     border-radius: 6px;
-    transition: all 0.3s ease;
+    transition: color 0.3s ease;
 }
 
-.menu-link:hover{
+.menu-link:hover {
     background-color: #75adfb;
-
     color: #00ff87;
 }
 
-main{
+main {
     margin: 40px auto;
 }
 
-.seccion{
-
+/* Secciones oscuras translúcidas */
+.seccion {
     margin-bottom: 30px;
     padding: 30px;
     border-radius: 10px;
-    background-color: white;
-
-    /* CAMBIO CLAVE: Se reemplazó 'background-color: white' por un fondo oscuro translúcido 
-       con desenfoque y borde sutil para que el texto blanco sea legible y las estrellas se vean detrás */
-    background-color: var(--color-tarjeta);
-    border: 1px solid var(--borde-tarjeta);
+    background-color: rgba(15, 23, 42, 0.75); /* Fondo oscuro con transparencia */
+    border: 1px solid rgba(255, 255, 255, 0.08);
     backdrop-filter: blur(8px);
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    color: #f3f4f6; 
 }
 
-.titulo-seccion{
+.titulo-seccion {
     text-align: center;
     margin-bottom: 25px;
-    color: #2563eb;
-
-    color: #60a5fa; /* CAMBIO: Azul celeste más brillante para resaltar en el tema oscuro */
+    color: #60a5fa;
 }
 
-#sobre-mi{
+#sobre-mi {
     text-align: center;   
 }
 
-.foto-perfil{
+.foto-perfil {
     height: 180px;
     width: 180px;
     border-radius: 50%;
-    margin: 20px 0 20px 0;
+    margin: 20px 0;
     object-fit: cover;
 }
 
-.descripcion{
-    max-width: 700px;
-    margin: auto;
-    margin-bottom: 25px;
+.descripcion-sobre-mi {
+    max-width: 1000px;
+    margin: 0 auto 25px auto;
+    color: #cbd5e1;
 }
 
-.btn{
-    background-color: #2563eb;
-    border: none;
-    padding: 12px 12px;
-    color: var(--color-letras-header);
-    border-radius: 5px;
-    cursor: pointer;
-
-    /* CAMBIO: Se añadió 'display: inline-block' y 'text-decoration: none' 
-       para que funcione tanto en etiquetas <button> como en enlaces <a> */
+/* Botones */
+.btn {
     display: inline-block;
     text-decoration: none;
     background-color: #2563eb;
@@ -237,77 +181,55 @@ main{
     transition: all 0.3s ease;
 }
 
-.btn:hover{
+.btn:hover {
     background-color: #75adfb;
 }
 
-.descripcion-sobre-mi{
-    max-width: 1000px;
-    margin: auto;
-    margin-bottom: 25px;
-
-    color: #cbd5e1; /* CAMBIO: Gris claro para que el texto resalte con claridad*/
-}
-
-
-.grid-proyectos{
+/* Proyectos */
+.grid-proyectos {
     display: flex;
     gap: 20px;
     justify-content: center;
-
-    flex-wrap: wrap; /* CAMBIO: Permite que en pantallas pequeñas las tarjetas bajen ordenadamente */
+    flex-wrap: wrap;
 }
 
-.card{
+.card {
     width: 250px;
-    background: white;
-    border-radius: 10px;
-    
-    /*cambio*/
-    /* CAMBIO: Se cambió el fondo blanco opaco por un contenedor oscuro semitransparente */
-    background: rgba(30, 41, 59, 0.7);
-    border: 1px solid var(--borde-tarjeta);
+    background: rgba(30, 41, 59, 0.75); /* Fondo oscuro translúcido */
+    border: 1px solid rgba(255, 255, 255, 0.08);
     border-radius: 12px;
     overflow: hidden;
+    color: #f3f4f6; 
     transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
-.card:hover{
-    transform:translateY(-8px);
-    box-shadow: 0 10px 10px rgb(172, 171, 171);
-
-    /*cambio*/
+.card:hover {
     transform: translateY(-6px);
     box-shadow: 0 12px 24px rgba(0, 0, 0, 0.5);
     border-color: rgba(96, 165, 250, 0.3);
 }
 
-.card img{
+.card img {
     width: 100%;
-    height:220px;
-    
-    /*cambio*/
-    object-fit: cover; /* CAMBIO: Evita que las capturas de pantalla de los proyectos se deformen */
+    height: 220px;
+    object-fit: cover;
 }
 
-.card-body{
+.card-body {
     padding: 20px;
 }
 
-.card-body h3{
+.card-body h3 {
     margin-bottom: 10px;
+    color: #ffffff; /* Título de la tarjeta */
 }
 
-.card-body p{
+.card-body p {
     margin-bottom: 15px;
+    color: #cbd5e1; /* Párrafo dentro de la tarjeta */
 }
 
-.btn-card{
-    text-decoration: none;
-    font-weight:bold;
-    color: #2563eb;
-
-    /*cambio*/
+.btn-card {
     display: inline-block;
     text-decoration: none;
     font-weight: 600;
@@ -316,27 +238,21 @@ main{
     transition: color 0.2s;
 }
 
-.btn-card:hover{
-    text-decoration: underline;
-
-    /*cambio*/
-    color: var(--color-acento-hover);
+.btn-card:hover {
+    color: #00ff87;
     text-decoration: underline;
 }
 
-
-.lista-habilidades{
-    list-style:none;
+/* Habilidades */
+.lista-habilidades {
+    list-style: none;
     display: flex;
-    justify-content:center;
+    justify-content: center;
     gap: 25px;
     flex-wrap: wrap;
-
-    /* CAMBIO: Se rediseñó como píldoras translúcidas con borde suave */
-  
 }
 
-.lista-habilidades li{
+.lista-habilidades li {
     background-color: #2563eb;
     color: white;
     padding: 10px 20px;
@@ -344,74 +260,59 @@ main{
     transition: .3s;
 }
 
-.lista-habilidades li:hover{
+.lista-habilidades li:hover {
     background-color: #1d4ed8;
     transform: translateY(-8px);
 }
 
-.formulario{
+/* Formulario */
+.formulario {
     display: flex;
     flex-direction: column;
     gap: 20px;
 }
 
-.grupo-formulario{
+.grupo-formulario {
     display: flex;
     flex-direction: column;
 }
 
-.grupo-formulario label{
+.grupo-formulario label {
     margin-bottom: 8px;
     font-weight: bold;
+    color: #f3f4f6;
 }
 
 .grupo-formulario input,
-.grupo-formulario textarea{
-    padding: 12px;
-    border-radius: 5px;
-    font-size: 25px;
-
-    /*cambio*/
+.grupo-formulario textarea {
     padding: 12px 14px;
     border-radius: 8px;
-    /* CAMBIO: Se redujo 'font-size: 25px' a '1rem' (16px) para un tamaño tipográfico estándar y cómodo */
     font-size: 1rem;
-    /* CAMBIO: Fondo oscuro translúcido y texto blanco para los campos de entrada */
     background-color: rgba(15, 23, 42, 0.6);
     border: 1px solid rgba(255, 255, 255, 0.15);
     color: #ffffff;
     outline: none;
     transition: border-color 0.2s;
 }
-/*cambio*/
+
 .grupo-formulario input:focus,
 .grupo-formulario textarea:focus {
-    border-color: #38bdf8; /* Brillo celeste al escribir */
+    border-color: #38bdf8;
 }
 
-.grupo-formulario textarea{
+.grupo-formulario textarea {
     resize: vertical;
 }
-.formulario .btn{
+
+.formulario .btn {
     align-self: flex-start;
 }
 
-.footer{
-    background-color: var(--color-principal);
+/* Footer */
+.footer {
+    background-color: #0b0f19;
     color: white;
     text-align: center;
     padding: 25px;
     margin-top: 30px;
 }
-
-#canvas-fondo {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100vw;
-    height: 100vh;
-    z-index: -1;                     
-    pointer-events: none;           
-    background: radial-gradient(ellipse at bottom, #111827 0%, #030712 100%); 
-}
-
